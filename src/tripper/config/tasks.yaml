@@ -1,0 +1,24 @@
+recommend_one_destination:
+  description: >
+    Analyze the preference and likings of the user. User preference: {user_preference}.
+    Based on your experience suggest the name of only one tourist destination for the user
+    which will satisfy the likings and meet the preferences very well.
+  expected_output: >
+    A name of a tourist spot/destination
+  agent: trip_recommender
+
+planning_task:
+  description: >
+    Review the context you got, which should be the name of a place or tourist destination.
+    Elaborate on the trip plan for that place and create a document with the full details 
+    of the itinerary of the trip daywise. Consider the home town of the user {home_town} to
+    suggest the ways of reaching destination easily. Make a crisp document with all these 
+    details and any other tips/tricks deemed useful for th user's trip.
+  expected_output: >
+    A fully fledged report with the travel plan and itinerary
+    Formatted as markdown without '```'
+  agent: trip_planner
+  context:
+    - recommend_one_destination
+  output_file: output/travel_plan.md
+
